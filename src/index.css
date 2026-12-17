@@ -1,0 +1,363 @@
+/* =========================================
+   PROPERTY MARKETPLACE
+   GLOBAL DESIGN SYSTEM
+   Tailwind CSS v4
+========================================= */
+
+/* Typography */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* =========================================
+   1. DESIGN TOKENS
+========================================= */
+
+@theme {
+  /* Brand colors */
+  --color-brand: #193b32;
+  --color-brand-dark: #122c25;
+  --color-brand-light: #e8efeb;
+
+  --color-accent: #b58b55;
+  --color-accent-light: #f3ebdd;
+
+  /* Backgrounds */
+  --color-page: #f3f0e8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eae8e1;
+
+  /* Text */
+  --color-ink: #282c29;
+  --color-muted: #777b76;
+  --color-subtle: #a4a7a1;
+
+  /* Borders */
+  --color-line: #e3e1da;
+
+  /* Status */
+  --color-success: #34775a;
+  --color-danger: #b94b43;
+  --color-warning: #b58b55;
+
+  /* Typography */
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(30, 40, 34, 0.06);
+  --shadow-card: 0 8px 30px rgba(30, 40, 34, 0.08);
+
+  /* Radius */
+  --radius-card: 8px;
+  --radius-control: 5px;
+}
+
+/* =========================================
+   2. BASE STYLES
+========================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: white;
+  }
+}
+
+/* =========================================
+   3. REUSABLE COMPONENT STYLES
+========================================= */
+
+@layer components {
+  /* Page layout */
+
+  .page-container {
+    width: min(100% - 48px, 1280px);
+    margin-inline: auto;
+  }
+
+  .section-spacing {
+    padding-block: 72px;
+  }
+
+  .section-heading {
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .section-description {
+    margin-top: 12px;
+    color: var(--color-muted);
+    max-width: 580px;
+  }
+
+  /* Small editorial labels */
+
+  .eyebrow {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons */
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--color-brand);
+    border-radius: 5px;
+    background: var(--color-brand);
+    color: white;
+    font-weight: 600;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+    border-color: var(--color-brand-dark);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--color-line);
+    border-radius: 5px;
+    background: white;
+    color: var(--color-ink);
+    font-weight: 600;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-brand);
+    background: var(--color-brand-light);
+  }
+
+  /* Property cards */
+
+  .property-card {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: white;
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .property-card:hover {
+    border-color: #cccfc8;
+    box-shadow: var(--shadow-card);
+  }
+
+  .property-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--color-surface-muted);
+  }
+
+  .property-price {
+    color: var(--color-brand);
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .property-location {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  /* Forms */
+
+  .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .form-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: white;
+    color: var(--color-ink);
+    transition: border-color 180ms ease;
+  }
+
+  .form-input::placeholder {
+    color: var(--color-subtle);
+  }
+
+  .form-input:focus {
+    border-color: var(--color-brand);
+    outline: none;
+  }
+
+  .form-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 13px;
+    resize: vertical;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: white;
+  }
+
+  /* Navigation */
+
+  .nav-link {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 180ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--color-brand);
+  }
+
+  /* Property status */
+
+  .status-available {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--color-brand-light);
+    color: var(--color-brand);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .status-pending {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--color-accent-light);
+    color: #806034;
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+/* =========================================
+   4. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .page-container {
+    width: min(100% - 32px, 1280px);
+  }
+
+  .section-spacing {
+    padding-block: 48px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
