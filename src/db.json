@@ -1,0 +1,212 @@
+{
+  "properties": [
+    {
+      "id": "1",
+      "title": "Modern Family Villa",
+      "listingType": "sale",
+      "propertyType": "Villa",
+      "description": "A spacious modern family villa with a beautiful garden and secure parking.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Karen",
+        "country": "Kenya"
+      },
+      "price": 18500000,
+      "currency": "KES",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "area": 280,
+      "areaUnit": "sqm",
+      "features": [
+        "Garden",
+        "Parking",
+        "Security",
+        "Modern kitchen"
+      ],
+      "images": [
+        "/images/house1.jpg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Contemporary Townhouse",
+      "listingType": "sale",
+      "propertyType": "Townhouse",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 12500000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/images/house2.jpg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Affordable Two Bedroom Apartment",
+      "listingType": "rent",
+      "propertyType": "Apartment",
+      "description": "A comfortable apartment with convenient access to local amenities.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Kilimani",
+        "country": "Kenya"
+      },
+      "price": 45000,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 85,
+      "areaUnit": "sqm",
+      "features": [
+        "Water supply",
+        "Security",
+        "Parking"
+      ],
+      "images": [
+        "/images/house3.jpg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "rent",
+      "propertyType": "House",
+      "description": "A spacious rental house in a quiet residential neighbourhood.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Kasarani",
+        "country": "Kenya"
+      },
+      "price": 55000,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 140,
+      "areaUnit": "sqm",
+      "features": [
+        "Garden",
+        "Parking",
+        "Security"
+      ],
+      "images": [
+        "/images/house4.jpg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    }
+  ],
+
+  "services": [
+    {
+      "id": "1",
+      "name": "Property Sales",
+      "description": "Helping property owners connect with potential buyers.",
+      "icon": "house",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Property Rentals",
+      "description": "Helping landlords find tenants and tenants find suitable homes.",
+      "icon": "key",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "Property Marketing",
+      "description": "Helping property owners showcase their properties to a wider audience.",
+      "icon": "megaphone",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Housing Assistance",
+      "description": "Helping people communicate their housing requirements.",
+      "icon": "handshake",
+      "status": "active"
+    }
+  ],
+
+  "housingRequests": [
+    {
+      "id": "1",
+      "searchType": "rent",
+      "propertyType": "Apartment",
+      "location": {
+        "city": "Nairobi",
+        "area": "Westlands",
+        "country": "Kenya"
+      },
+      "minBudget": 20000,
+      "maxBudget": 40000,
+      "currency": "KES",
+      "bedrooms": 2,
+      "requirements": "A secure apartment near public transport.",
+      "contact": {
+        "name": "Sample Tenant",
+        "phone": "",
+        "email": ""
+      },
+      "status": "pending",
+      "createdAt": "2026-12-05T10:00:00.000Z"
+    }
+  ],
+
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Sample Visitor",
+      "email": "",
+      "phone": "",
+      "subject": "Property enquiry",
+      "message": "I would like to know more about the properties listed on EVbul.",
+      "status": "unread",
+      "createdAt": "2026-12-06T10:00:00.000Z"
+    }
+  ]
+}

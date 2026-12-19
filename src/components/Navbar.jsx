@@ -10,18 +10,20 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="bg-white border-b border-gray-200">
+    <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
       <nav className="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <img
-            src="/logo.png"
+            src="/src/assets/Mylogoo.jpeg"
             alt="EVbul logo"
-            className="h-10 w-auto object-contain"
+            className="h-15 w-auto max-w-[220px]object-contain "
           />
-          <span className="text-2xl font-bold text-[#193B32]">
+          <span className="text-2xl font-bold text-brand[#193B32]">
             EVbul
           </span>
+        
         </Link>
+        
 
         <div className="hidden md:flex items-center gap-7">
           {links.map((link) => (
