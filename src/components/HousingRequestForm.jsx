@@ -1,137 +1,36 @@
+import React from "react";
 import { useState } from "react";
-import { addHousingRequest } from "../services/api";
+import { addHousingRequest } from "../services/api.js";
 
+const blank = { searchType:"rent", propertyType:"Apartment", city:"Nairobi", area:"", minBudget:"", maxBudget:"", bedrooms:"1", requirements:"", name:"", phone:"", email:"" };
 export default function HousingRequestForm() {
-  const [form, setForm] = useState({
-    searchType: "rent",
-    propertyType: "house",
-    city: "",
-    area: "",
-    minBudget: "",
-    maxBudget: "",
-    bedrooms: "2",
-    requirements: "",
-    contactName: "",
-    contactPhone: "",
-    contactEmail: ""
-  });
-
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  function update(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [form, setForm] = useState(blank); const [message,setMessage] = useState(""); const [error,setError] = useState(""); const [saving,setSaving] = useState(false);
+  const update = e => setForm({...form,[e.target.name]:e.target.value});
+  async function submit(e) {
+    e.preventDefault(); setMessage(""); setError("");
+    if (Number(form.minBudget) > Number(form.maxBudget)) { setError("Minimum budget cannot be greater than maximum budget."); return; }
+    setSaving(true);
+    const request = { id:String(Date.now()), searchType:form.searchType, propertyType:form.propertyType, location:{city:form.city,area:form.area,country:"Kenya"}, minBudget:Number(form.minBudget), maxBudget:Number(form.maxBudget), currency:"KES", bedrooms:Number(form.bedrooms), requirements:form.requirements, contact:{name:form.name,phone:form.phone,email:form.email}, status:"pending", createdAt:new Date().toISOString() };
+    try { await addHousingRequest(request); setMessage("Your housing request has been received."); setForm(blank); } catch(err) { setError(err.message); } finally { setSaving(false); }
   }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-
-    if (Number(form.minBudget) > Number(form.maxBudget)) {
-      setMessage("Minimum budget cannot exceed maximum budget.");
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    try {
-      await addHousingRequest({
-        id: crypto.randomUUID(),
-        searchType: form.searchType,
-        propertyType: form.propertyType,
-        location: {
-          city: form.city.trim(),
-          area: form.area.trim(),
-          country: "Kenya"
-        },
-        minBudget: Number(form.minBudget),
-        maxBudget: Number(form.maxBudget),
-        currency: "KES",
-        bedrooms: Number(form.bedrooms),
-        requirements: form.requirements.trim(),
-        contactName: form.contactName.trim(),
-        contactPhone: form.contactPhone.trim(),
-        contactEmail: form.contactEmail.trim(),
-        status: "pending",
-        createdAt: new Date().toISOString()
-      });
-
-      setMessage("Your property request has been submitted.");
-      setForm({
-        searchType: "rent",
-        propertyType: "house",
-        city: "",
-        area: "",
-        minBudget: "",
-        maxBudget: "",
-        bedrooms: "2",
-        requirements: "",
-        contactName: "",
-        contactPhone: "",
-        contactEmail: ""
-      });
-    } catch {
-      setMessage("Could not submit your request. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="bg-white border p-6 space-y-4">
-      <h2 className="text-2xl font-semibold">Tell us what you are looking for</h2>
-
-      <div className="grid sm:grid-cols-2 gap-4">
-        <select name="searchType" value={form.searchType} onChange={update}
-          className="border p-3">
-          <option value="rent">I want to rent</option>
-          <option value="sale">I want to buy</option>
-        </select>
-
-        <select name="propertyType" value={form.propertyType} onChange={update}
-          className="border p-3">
-          <option value="house">House</option>
-          <option value="apartment">Apartment</option>
-          <option value="townhouse">Townhouse</option>
-          <option value="villa">Villa</option>
-        </select>
-
-        <input name="city" value={form.city} onChange={update}
-          placeholder="Preferred city" required className="border p-3" />
-        <input name="area" value={form.area} onChange={update}
-          placeholder="Preferred area" className="border p-3" />
-        <input name="minBudget" type="number" min="0"
-          value={form.minBudget} onChange={update}
-          placeholder="Minimum budget (KES)" required className="border p-3" />
-        <input name="maxBudget" type="number" min="1"
-          value={form.maxBudget} onChange={update}
-          placeholder="Maximum budget (KES)" required className="border p-3" />
-        <input name="bedrooms" type="number" min="0"
-          value={form.bedrooms} onChange={update}
-          placeholder="Bedrooms" className="border p-3" />
-      </div>
-
-      <textarea name="requirements" value={form.requirements}
-        onChange={update} placeholder="Other requirements..."
-        rows="3" className="w-full border p-3" />
-
-      <h3 className="font-semibold">Your contact information</h3>
-
-      <input name="contactName" value={form.contactName} onChange={update}
-        placeholder="Full name" required className="w-full border p-3" />
-      <input name="contactPhone" type="tel" value={form.contactPhone}
-        onChange={update} placeholder="Phone number" required
-        className="w-full border p-3" />
-      <input name="contactEmail" type="email" value={form.contactEmail}
-        onChange={update} placeholder="Email address"
-        className="w-full border p-3" />
-
-      {message && <p role="status">{message}</p>}
-
-      <button disabled={loading}
-        className="bg-[#193B32] text-white px-6 py-3 disabled:opacity-50">
-        {loading ? "Sending..." : "Submit request"}
-      </button>
-    </form>
-  );
+  return <form onSubmit={submit} className="form-panel">
+    <p className="eyebrow">TELL US WHAT YOU NEED</p><h2 className="font-display text-3xl mt-2 mb-2">Looking for a home?</h2><p className="text-muted text-sm mb-6">Send us your requirements so our team understands what you are searching for.</p>
+    {message && <p className="notice-success mb-4">{message}</p>}{error && <p className="notice-error mb-4">{error}</p>}
+    <div className="grid sm:grid-cols-2 gap-4">
+      <Field label="I want to" name="searchType" value={form.searchType} onChange={update}><option value="rent">Rent</option><option value="sale">Buy</option></Field>
+      <Field label="Property type" name="propertyType" value={form.propertyType} onChange={update}><option>Apartment</option><option>House</option><option>Villa</option><option>Townhouse</option><option>Studio</option></Field>
+      <Input label="City" name="city" value={form.city} onChange={update} required />
+      <Input label="Area" name="area" value={form.area} onChange={update} required />
+      <Input label="Minimum budget (KES)" name="minBudget" type="number" min="0" value={form.minBudget} onChange={update} required />
+      <Input label="Maximum budget (KES)" name="maxBudget" type="number" min="0" value={form.maxBudget} onChange={update} required />
+      <Input label="Bedrooms" name="bedrooms" type="number" min="0" value={form.bedrooms} onChange={update} required />
+      <Input label="Your name" name="name" value={form.name} onChange={update} required />
+      <Input label="Phone" name="phone" value={form.phone} onChange={update} required />
+      <Input label="Email" name="email" type="email" value={form.email} onChange={update} />
+    </div>
+    <label className="block mt-4"><span className="form-label">Additional requirements</span><textarea className="form-textarea" name="requirements" value={form.requirements} onChange={update} placeholder="Describe what matters to you…" /></label>
+    <button disabled={saving} className="btn-primary mt-5 w-full">{saving ? "Sending…" : "Submit housing request"}</button>
+  </form>;
 }
+function Input({label,...props}) { return <label><span className="form-label">{label}</span><input className="form-input" {...props}/></label>; }
+function Field({label,children,...props}) { return <label><span className="form-label">{label}</span><select className="form-input" {...props}>{children}</select></label>; }

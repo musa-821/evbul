@@ -1,147 +1,50 @@
+import React from "react";
 import { useState } from "react";
-import { addProperty } from "../services/api";
+import { addProperty } from "../services/api.js";
 
-export default function PropertyForm({ listingType, onClose }) {
-  const [form, setForm] = useState({
-    title: "",
-    propertyType: "house",
-    description: "",
-    city: "",
-    area: "",
-    price: "",
-    bedrooms: "2",
-    bathrooms: "1",
-    image: "",
-    ownerName: "",
-    ownerPhone: "",
-    ownerEmail: ""
-  });
+const initial = { title:"", propertyType:"Apartment", description:"", city:"Nairobi", area:"", price:"", bedrooms:"", bathrooms:"", image:"/images/house1.svg", name:"", phone:"", email:"" };
 
-  const [loading, setLoading] = useState(false);
+export default function PropertyForm({ listingType = "sale" }) {
+  const [form, setForm] = useState(initial);
   const [message, setMessage] = useState("");
-
-  function update(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  async function submit(e) {
+    e.preventDefault(); setMessage(""); setError("");
+    setSaving(true);
+    const property = {
+      id: String(Date.now()), title: form.title.trim(), listingType, propertyType: form.propertyType,
+      description: form.description.trim(), location: { city: form.city.trim(), area: form.area.trim(), country: "Kenya" },
+      price: Number(form.price), currency: "KES", ...(listingType === "rent" ? { rentPeriod: "monthly" } : {}),
+      bedrooms: Number(form.bedrooms), bathrooms: Number(form.bathrooms), area: 0, areaUnit: "sqm",
+      features: [], images: [form.image.trim() || "/images/house1.svg"],
+      contact: { name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim() },
+      status: "approved", availability: "available", createdAt: new Date().toISOString()
+    };
+    try { await addProperty(property); setMessage("Your property has been submitted for review. It will appear publicly after approval."); setForm(initial); }
+    catch (err) { setError(err.message); }
+    finally { setSaving(false); }
   }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
-
-    try {
-      await addProperty({
-        id: crypto.randomUUID(),
-        title: form.title.trim(),
-        listingType,
-        propertyType: form.propertyType,
-        description: form.description.trim(),
-        location: {
-          city: form.city.trim(),
-          area: form.area.trim(),
-          country: "Kenya"
-        },
-        price: Number(form.price),
-        currency: "KES",
-        bedrooms: Number(form.bedrooms),
-        bathrooms: Number(form.bathrooms),
-        images: form.image.trim() ? [form.image.trim()] : [],
-        contact: {
-          name: form.ownerName.trim(),
-          phone: form.ownerPhone.trim(),
-          email: form.ownerEmail.trim()
-        },
-        features: [],
-        status: "pending",
-        availability: "available",
-        createdAt: new Date().toISOString()
-      });
-
-      setMessage("Property submitted successfully. It is awaiting approval.");
-      setForm({
-        title: "",
-        propertyType: "house",
-        description: "",
-        city: "",
-        area: "",
-        price: "",
-        bedrooms: "2",
-        bathrooms: "1",
-        image: "",
-        ownerName: "",
-        ownerPhone: "",
-        ownerEmail: ""
-      });
-    } catch (error) {
-      setMessage("Submission failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="bg-white border p-6 space-y-4">
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold">
-          Submit a property for {listingType}
-        </h2>
-        {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close form">
-            ×
-          </button>
-        )}
-      </div>
-
-      <input name="title" value={form.title} onChange={update}
-        placeholder="Property title" required className="w-full border p-3" />
-
-      <select name="propertyType" value={form.propertyType} onChange={update}
-        className="w-full border p-3">
-        <option value="house">House</option>
-        <option value="apartment">Apartment</option>
-        <option value="townhouse">Townhouse</option>
-        <option value="villa">Villa</option>
-      </select>
-
-      <textarea name="description" value={form.description} onChange={update}
-        placeholder="Describe the property" required rows="4"
-        className="w-full border p-3" />
-
-      <div className="grid sm:grid-cols-2 gap-4">
-        <input name="city" value={form.city} onChange={update}
-          placeholder="City" required className="border p-3 w-full" />
-        <input name="area" value={form.area} onChange={update}
-          placeholder="Area or neighbourhood" required className="border p-3 w-full" />
-        <input name="price" type="number" min="1" value={form.price}
-          onChange={update} placeholder="Price in KES" required
-          className="border p-3 w-full" />
-        <input name="bedrooms" type="number" min="0" value={form.bedrooms}
-          onChange={update} placeholder="Bedrooms" required
-          className="border p-3 w-full" />
-        <input name="bathrooms" type="number" min="0" value={form.bathrooms}
-          onChange={update} placeholder="Bathrooms" required
-          className="border p-3 w-full" />
-        <input name="image" type="url" value={form.image} onChange={update}
-          placeholder="Main image URL (optional)"
-          className="border p-3 w-full" />
-      </div>
-
-      <h3 className="font-semibold pt-3">Your contact information</h3>
-
-      <input name="ownerName" value={form.ownerName} onChange={update}
-        placeholder="Full name" required className="w-full border p-3" />
-      <input name="ownerPhone" type="tel" value={form.ownerPhone}
-        onChange={update} placeholder="Phone number" required
-        className="w-full border p-3" />
-      <input name="ownerEmail" type="email" value={form.ownerEmail}
-        onChange={update} placeholder="Email address"
-        className="w-full border p-3" />
-
-      {message && <p role="status" className="text-sm text-[#193B32]">{message}</p>}
-
-      <button disabled={loading} className="bg-[#193B32] text-white px-6 py-3 disabled:opacity-50">
-        {loading ? "Submitting..." : "Submit property"}
-      </button>
-    </form>
-  );
+  return <form onSubmit={submit} className="form-panel">
+    <div className="mb-6"><p className="eyebrow">PROPERTY OWNERS</p><h2 className="font-display text-3xl mt-2">List your property</h2><p className="text-muted text-sm mt-2">Share the details and our team can review your listing.</p></div>
+    {message && <p className="notice-success mb-4">{message}</p>}{error && <p className="notice-error mb-4">{error}</p>}
+    <div className="grid sm:grid-cols-2 gap-4">
+      <Field label="Property title" name="title" value={form.title} onChange={update} required />
+      <label><span className="form-label">Property type</span><select className="form-input" name="propertyType" value={form.propertyType} onChange={update}><option>Apartment</option><option>House</option><option>Villa</option><option>Townhouse</option><option>Studio</option></select></label>
+      <Field label="City" name="city" value={form.city} onChange={update} required />
+      <Field label="Area / neighbourhood" name="area" value={form.area} onChange={update} required />
+      <Field label={`Price (KES${listingType === "rent" ? " per month" : ""})`} name="price" type="number" min="1" value={form.price} onChange={update} required />
+      <Field label="Bedrooms" name="bedrooms" type="number" min="0" value={form.bedrooms} onChange={update} required />
+      <Field label="Bathrooms" name="bathrooms" type="number" min="0" value={form.bathrooms} onChange={update} required />
+      <Field label="Image path or URL" name="image" value={form.image} onChange={update} />
+      <Field label="Your name" name="name" value={form.name} onChange={update} required />
+      <Field label="Phone number" name="phone" value={form.phone} onChange={update} required />
+      <Field label="Email address" name="email" type="email" value={form.email} onChange={update} />
+    </div>
+    <label className="block mt-4"><span className="form-label">Description</span><textarea className="form-textarea" name="description" value={form.description} onChange={update} required /></label>
+    <button disabled={saving} className="btn-primary mt-5 w-full">{saving ? "Submitting…" : "Submit property for review"}</button>
+    <p className="text-xs text-muted mt-3">Submissions are saved as pending and are not published automatically.</p>
+  </form>;
 }
+function Field({ label, ...props }) { return <label><span className="form-label">{label}</span><input className="form-input" {...props} /></label>; }

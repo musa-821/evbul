@@ -1,33 +1,9 @@
+import React from "react";
 const steps = [
-  {
-    number: "01",
-    title: "Explore",
-    description: "Browse houses available for sale or rent."
-  },
-  {
-    number: "02",
-    title: "Choose or request",
-    description: "View property details or tell us what kind of property you need."
-  },
-  {
-    number: "03",
-    title: "Connect",
-    description: "Submit an enquiry so you can take the next step."
-  }
+  ["01","Explore","Browse available homes for sale or rent."],
+  ["02","Share your needs","Submit a housing request or contact the team."],
+  ["03","Connect","Take the next step with the property owner or EVbul team."]
 ];
-
 export default function HowItWorks() {
-  return (
-    <section className="grid md:grid-cols-3 gap-8">
-      {steps.map((step) => (
-        <article key={step.number} className="border-t border-gray-300 pt-5">
-          <p className="text-[#B58B55] text-sm font-bold">{step.number}</p>
-          <h3 className="text-xl font-semibold mt-3">{step.title}</h3>
-          <p className="text-gray-600 leading-7 mt-2">
-            {step.description}
-          </p>
-        </article>
-      ))}
-    </section>
-  );
+  return <div className="grid md:grid-cols-3 gap-8">{steps.map(([n,title,text])=><div key={n} className="border-t border-line pt-5"><span className="text-accent font-display text-3xl">{n}</span><h3 className="font-display text-2xl mt-4">{title}</h3><p className="text-muted mt-2 text-sm leading-7">{text}</p></div>)}</div>;
 }

@@ -1,53 +1,21 @@
+import React from "react";
 export default function PropertyCard({ property, onView }) {
-  const location = [
-    property.location?.area,
-    property.location?.city
-  ].filter(Boolean).join(", ");
-
-  const price = new Intl.NumberFormat("en-KE").format(property.price);
-
-  return (
-    <article className="bg-white border border-gray-200 overflow-hidden">
-      <button
-        onClick={onView}
-        className="w-full text-left"
-        aria-label={`View ${property.title}`}
-      >
-        <div className="relative">
-          <img
-            src={property.images?.[0] || "/images/house-placeholder.jpg"}
-            alt={property.title}
-            className="w-full h-64 object-cover"
-          />
-
-          <span className="absolute top-4 left-4 bg-[#193B32] text-white text-xs px-3 py-2 uppercase">
-            For {property.listingType}
-          </span>
+  const image = property.images?.[0] || "/images/house1.svg";
+  const money = new Intl.NumberFormat("en-KE", { maximumFractionDigits: 0 }).format(Number(property.price || 0));
+  return <article className="property-card group">
+    <button type="button" onClick={onView} className="w-full text-left">
+      <div className="relative overflow-hidden">
+        <img className="property-image transition-transform duration-500 group-hover:scale-[1.03]" src={image} alt={property.title} />
+        <span className="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">{property.listingType === "rent" ? "For rent" : "For sale"}</span>
+      </div>
+      <div className="p-5">
+        <p className="property-location">{property.location?.area}, {property.location?.city}</p>
+        <h3 className="font-display text-xl font-semibold mt-1">{property.title}</h3>
+        <p className="property-price mt-3">KES {money}{property.listingType === "rent" ? <span className="text-xs font-normal text-muted"> / month</span> : null}</p>
+        <div className="mt-4 pt-4 border-t border-line flex gap-5 text-xs text-muted">
+          <span>▣ {property.bedrooms} beds</span><span>♧ {property.bathrooms} baths</span><span>⌗ {property.area} {property.areaUnit}</span>
         </div>
-
-        <div className="p-5">
-          <p className="text-sm text-gray-500">{location}</p>
-
-          <h3 className="text-lg font-semibold text-gray-900 mt-2">
-            {property.title}
-          </h3>
-
-          <p className="text-xl font-bold text-[#193B32] mt-4">
-            {property.currency} {price}
-            {property.listingType === "rent" && (
-              <span className="text-xs font-normal text-gray-500">
-                {" "}/ month
-              </span>
-            )}
-          </p>
-
-          <div className="flex gap-5 text-sm text-gray-600 mt-4 border-t pt-4">
-            <span>{property.bedrooms} Bedrooms</span>
-            <span>{property.bathrooms} Bathrooms</span>
-            {property.area && <span>{property.area} sqm</span>}
-          </div>
-        </div>
-      </button>
-    </article>
-  );
+      </div>
+    </button>
+  </article>;
 }
