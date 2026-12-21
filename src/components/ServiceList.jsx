@@ -1,35 +1,12 @@
-const services = [
-  {
-    title: "Property Sales",
-    description: "Explore properties available for purchase and find a place to call home."
-  },
-  {
-    title: "Property Rentals",
-    description: "Discover houses and apartments available for rent."
-  },
-  {
-    title: "Property Listing",
-    description: "Give property owners a way to present their properties to potential customers."
-  },
-  {
-    title: "Property Search Assistance",
-    description: "Tell us what you need and submit your preferred location and budget."
-  }
-];
+import React from "react";
+import { Home, KeyRound, Megaphone, Search } from "lucide-react";
 
+const services = [
+  {icon:Home,title:"Property Sales",text:"Helping property owners connect with potential buyers through clear, considered listings."},
+  {icon:KeyRound,title:"Property Rentals",text:"Helping landlords reach tenants and helping renters explore suitable homes."},
+  {icon:Megaphone,title:"Property Marketing",text:"Presenting properties with useful details so the right people can discover them."},
+  {icon:Search,title:"Housing Assistance",text:"A simple way to tell us what you need when searching for your next home."}
+];
 export default function ServicesList() {
-  return (
-    <section className="grid sm:grid-cols-2 gap-8">
-      {services.map((service) => (
-        <article key={service.title} className="border-l-2 border-[#B58B55] pl-5 py-2">
-          <h3 className="text-xl font-semibold text-[#193B32]">
-            {service.title}
-          </h3>
-          <p className="text-gray-600 leading-7 mt-3">
-            {service.description}
-          </p>
-        </article>
-      ))}
-    </section>
-  );
+  return <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{services.map(s=><article key={s.title} className="service-card"><span className="service-icon"><s.icon size={24} /></span><h3 className="font-display text-xl mt-5">{s.title}</h3><p className="text-muted text-sm mt-3 leading-7">{s.text}</p></article>)}</div>;
 }

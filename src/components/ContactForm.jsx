@@ -1,76 +1,27 @@
+import React from "react";
 import { useState } from "react";
-import { addContact } from "../services/api";
+import { addContact } from "../services/api.js";
 
+const blank = {name:"",email:"",phone:"",subject:"",message:""};
 export default function ContactForm() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: ""
-  });
-
-  const [feedback, setFeedback] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  function update(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [form,setForm] = useState(blank); const [message,setMessage] = useState(""); const [error,setError] = useState(""); const [saving,setSaving] = useState(false);
+  const update = e => setForm({...form,[e.target.name]:e.target.value});
+  async function submit(e) {
+    e.preventDefault(); setMessage(""); setError(""); setSaving(true);
+    try { await addContact({...form,id:String(Date.now()),status:"unread",createdAt:new Date().toISOString()}); setMessage("Thank you. Your message has been sent."); setForm(blank); }
+    catch(err) { setError(err.message); } finally { setSaving(false); }
   }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-    setFeedback("");
-
-    try {
-      await addContact({
-        id: crypto.randomUUID(),
-        ...form,
-        status: "new",
-        createdAt: new Date().toISOString()
-      });
-
-      setFeedback("Your message has been sent successfully.");
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: ""
-      });
-    } catch {
-      setFeedback("Message could not be sent. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="bg-white border p-6 space-y-4">
-      <h2 className="text-2xl font-semibold">Send us a message</h2>
-
-      <input name="name" value={form.name} onChange={update}
-        placeholder="Your name" required className="w-full border p-3" />
-
-      <input name="email" type="email" value={form.email} onChange={update}
-        placeholder="Email address" required className="w-full border p-3" />
-
-      <input name="phone" type="tel" value={form.phone} onChange={update}
-        placeholder="Phone number (optional)" className="w-full border p-3" />
-
-      <input name="subject" value={form.subject} onChange={update}
-        placeholder="Subject" required className="w-full border p-3" />
-
-      <textarea name="message" value={form.message} onChange={update}
-        placeholder="Write your message..." rows="5" required
-        className="w-full border p-3" />
-
-      {feedback && <p role="status">{feedback}</p>}
-
-      <button disabled={loading}
-        className="bg-[#193B32] text-white px-6 py-3 disabled:opacity-50">
-        {loading ? "Sending..." : "Send message"}
-      </button>
-    </form>
-  );
+  return <form onSubmit={submit} className="form-panel">
+    <p className="eyebrow">WE'RE HERE TO HELP</p><h2 className="font-display text-3xl mt-2 mb-6">Send us a message</h2>
+    {message && <p className="notice-success mb-4">{message}</p>}{error && <p className="notice-error mb-4">{error}</p>}
+    <div className="grid sm:grid-cols-2 gap-4">
+      <Input label="Full name" name="name" value={form.name} onChange={update} required />
+      <Input label="Email address" name="email" type="email" value={form.email} onChange={update} required />
+      <Input label="Phone number" name="phone" value={form.phone} onChange={update} />
+      <Input label="Subject" name="subject" value={form.subject} onChange={update} required />
+    </div>
+    <label className="block mt-4"><span className="form-label">Message</span><textarea className="form-textarea" name="message" value={form.message} onChange={update} required /></label>
+    <button disabled={saving} className="btn-primary mt-5 w-full">{saving ? "Sending…" : "Send enquiry"}</button>
+  </form>;
 }
+function Input({label,...props}) { return <label><span className="form-label">{label}</span><input className="form-input" {...props}/></label>; }
