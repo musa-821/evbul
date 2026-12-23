@@ -20,7 +20,7 @@ export default function PropertyForm({ listingType = "sale" }) {
       bedrooms: Number(form.bedrooms), bathrooms: Number(form.bathrooms), area: 0, areaUnit: "sqm",
       features: [], images: [form.image.trim() || "/images/house1.svg"],
       contact: { name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim() },
-      status: "approved", availability: "available", createdAt: new Date().toISOString()
+      status: "Approved", availability: "available", createdAt: new Date().toISOString()
     };
     try { await addProperty(property); setMessage("Your property has been submitted for review. It will appear publicly after approval."); setForm(initial); }
     catch (err) { setError(err.message); }
