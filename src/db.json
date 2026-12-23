@@ -11,7 +11,7 @@
         "area": "Karen",
         "country": "Kenya"
       },
-      "price": 18500000,
+      "price": 1850000,
       "currency": "KES",
       "bedrooms": 4,
       "bathrooms": 3,
@@ -24,7 +24,7 @@
         "Modern kitchen"
       ],
       "images": [
-        "/images/house1.jpg"
+        "/src/assets/house7.jpeg"
       ],
       "contact": {
         "name": "Property Owner",
@@ -58,7 +58,177 @@
         "Water supply"
       ],
       "images": [
-        "/images/house2.jpg"
+        "/src/assets/house20.jpeg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "4556789",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+     {
+      "id": "3",
+      "title": "Modern Family Villa",
+      "listingType": "sale",
+      "propertyType": "Villa",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 1200000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/src/assets/house9.jpeg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "0789654323",
+        "email": "halima@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+     {
+      "id": "4",
+      "title": "Contemporary Townhouse",
+      "listingType": "sale",
+      "propertyType": "Townhouse",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 1300000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/src/assets/house5.jpeg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+     {
+      "id": "5",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "sale",
+      "propertyType": "House",
+      "description": "A suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 12500000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/src/assets/house20.jpeg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "",
+        "email": ""
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+     {
+      "id": "6",
+      "title": "Affordable Two Bedroom Apartment",
+      "listingType": "sale",
+      "propertyType": "Apartment",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 1250000,
+      "currency": "KES",
+      "bedrooms": 2,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/src/assets/house3.jpeg"
+      ],
+      "contact": {
+        "name": "Property Owner",
+        "phone": "076548346",
+        "email": "gini@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+     {
+      "id": "7",
+      "title": "Modern Family Villa AND LUXIRIOUS",
+      "listingType": "sale",
+      "propertyType": "Villa",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "Ruiru",
+        "country": "Kenya"
+      },
+      "price": 12800000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "area": 190,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Parking",
+        "Water supply"
+      ],
+      "images": [
+        "/src/assets/house19.jpeg"
       ],
       "contact": {
         "name": "Property Owner",
@@ -93,7 +263,7 @@
         "Parking"
       ],
       "images": [
-        "/images/house3.jpg"
+        "/src/assets/house15.jpeg"
       ],
       "contact": {
         "name": "Property Owner",
@@ -128,7 +298,7 @@
         "Security"
       ],
       "images": [
-        "/images/house4.jpg"
+        "/src/assets/house4.jpeg"
       ],
       "contact": {
         "name": "Property Owner",
@@ -138,40 +308,283 @@
       "status": "approved",
       "availability": "available",
       "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "1797591524837",
+      "title": "Modern Family Villa",
+      "listingType": "rent",
+      "propertyType": "Villa",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "price": 400000,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Water supply",
+        "Security",
+        "Parking"
+      ],
+      "images": [
+        "/src/assets/house20.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "1234567890-",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T10:58:44.838Z"
+    },
+    {
+      "id": "1797592011137",
+      "title": "A contemporary townhouse ",
+      "listingType": "rent",
+      "propertyType": "House",
+      "description": "ok",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "price": 23456,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+         "Water supply",
+        "Security",
+        "Parking"
+      ],
+      "images": [
+        "/src/assets/house21.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "12345678",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T11:06:51.137Z"
+    },
+    {
+      "id": "1797593563875",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "rent",
+      "propertyType": "Townhouse",
+      "description": "A suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "kileleshwa",
+        "country": "Kenya"
+      },
+      "price": 2345,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 0,
+      "bathrooms": 4,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Water supply",
+        "Security",
+        "Parking"
+      ],
+      "images": [
+        "/src/assets/house15.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "98765432",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T11:32:43.875Z"
+    },
+    {
+      "id": "1797593764124",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "rent",
+      "propertyType": "Villa",
+      "description": "asdfgh",
+      "location": {
+        "city": "Nairobi",
+        "area": "kileleshwa",
+        "country": "Kenya"
+      },
+      "price": 1234,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Modern kitchen",
+        "Water supply",
+        "Security",
+        "Parking"
+      ],
+      "images": [
+        "/src/assets/house10.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "123456",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T11:36:04.124Z"
+    },
+    {
+      "id": "1797593986263",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "rent",
+      "propertyType": "Villa",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "price": 1234,
+      "currency": "KES",
+      "rentPeriod": "monthly",
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Balcony",
+        "Garden",
+        "Security"
+      ],
+      "images": [
+        "/src/assets/house15.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "76543321",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T11:39:46.263Z"
+    },
+    {
+      "id": "1797594217876",
+      "title": "Spacious Three Bedroom House",
+      "listingType": "sale",
+      "propertyType": "Villa",
+      "description": "A spacious modern family villa with a beautiful garden and secure parking.",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "price": 1200000,
+      "currency": "KES",
+      "bedrooms": 2,
+      "bathrooms": 3,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Water supply",
+        "Security",
+        "Modern kitchen"
+      ],
+      "images": [
+        "/src/assets/house18.jpeg"
+      ],
+      "contact": {
+        "name": "CAWALE MOULID",
+        "phone": "98765432",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-18T11:43:37.876Z"
+    },
+    {
+      "id": "1797871083628",
+      "title": "Modern Family Villa",
+      "listingType": "sale",
+      "propertyType": "Villa",
+      "description": "A contemporary townhouse suitable for a growing family.",
+      "location": {
+        "city": "Nairobi",
+        "area": "kileleshwa",
+        "country": "Kenya"
+      },
+      "price": 500000,
+      "currency": "KES",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "area": 0,
+      "areaUnit": "sqm",
+      "features": [
+        "Security",
+        "Water supply",
+        "Parking"
+      ],
+      "images": [
+        "/src/assets/house6.jpeg"
+      ],
+      "contact": {
+        "name": "Musa Farah",
+        "phone": "0765432123",
+        "email": "musa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "availability": "available",
+      "createdAt": "2026-12-21T16:38:03.628Z"
     }
   ],
-
   "services": [
     {
       "id": "1",
       "name": "Property Sales",
       "description": "Helping property owners connect with potential buyers.",
-      "icon": "house",
+      "icon": "⌂",
       "status": "active"
     },
     {
       "id": "2",
       "name": "Property Rentals",
       "description": "Helping landlords find tenants and tenants find suitable homes.",
-      "icon": "key",
+      "icon": "⌑",
       "status": "active"
     },
     {
       "id": "3",
       "name": "Property Marketing",
       "description": "Helping property owners showcase their properties to a wider audience.",
-      "icon": "megaphone",
+      "icon": "↗",
       "status": "active"
     },
     {
       "id": "4",
       "name": "Housing Assistance",
       "description": "Helping people communicate their housing requirements.",
-      "icon": "handshake",
+      "icon": "◇",
       "status": "active"
     }
   ],
-
   "housingRequests": [
     {
       "id": "1",
@@ -192,11 +605,208 @@
         "phone": "",
         "email": ""
       },
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-05T10:00:00.000Z"
+    },
+    {
+      "id": "1797591814710",
+      "searchType": "sale",
+      "propertyType": "Apartment",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "minBudget": 234500,
+      "maxBudget": 245600,
+      "currency": "KES",
+      "bedrooms": 1,
+      "requirements": "A good one",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "123456",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-18T11:03:34.710Z"
+    },
+    {
+      "id": "1797594342202",
+      "searchType": "rent",
+      "propertyType": "House",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "minBudget": 1233,
+      "maxBudget": 4566,
+      "currency": "KES",
+      "bedrooms": 1,
+      "requirements": "A GOOD ONE AND LUXURIOUS",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "1234567",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-18T11:45:42.202Z"
+    },
+    {
+      "id": "1797765398178",
+      "searchType": "rent",
+      "propertyType": "House",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "minBudget": 45000,
+      "maxBudget": 500000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "requirements": "A GOOD ONE",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "12345678",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:16:38.178Z"
+    },
+    {
+      "id": "1797765570962",
+      "searchType": "sale",
+      "propertyType": "Villa",
+      "location": {
+        "city": "mombasa",
+        "area": "kwale",
+        "country": "Kenya"
+      },
+      "minBudget": 50000,
+      "maxBudget": 700000,
+      "currency": "KES",
+      "bedrooms": 3,
+      "requirements": "A large villa",
+      "contact": {
+        "name": "Musa Hussein",
+        "phone": "1234567",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:19:30.963Z"
+    },
+    {
+      "id": "1797765851040",
+      "searchType": "sale",
+      "propertyType": "Villa",
+      "location": {
+        "city": "Nairobi",
+        "area": "kasarani",
+        "country": "Kenya"
+      },
+      "minBudget": 400000,
+      "maxBudget": 7999993,
+      "currency": "KES",
+      "bedrooms": 3,
+      "requirements": "A good condition one",
+      "contact": {
+        "name": "Musa Hussein",
+        "phone": "76543321",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:24:11.040Z"
+    },
+    {
+      "id": "1797766083610",
+      "searchType": "sale",
+      "propertyType": "House",
+      "location": {
+        "city": "Nairobi",
+        "area": "kileleshwa",
+        "country": "Kenya"
+      },
+      "minBudget": 7000,
+      "maxBudget": 80000,
+      "currency": "KES",
+      "bedrooms": 2,
+      "requirements": "A GOOD ONE AND LUXURIOUS",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "1234567",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:28:03.610Z"
+    },
+    {
+      "id": "1797766763163",
+      "searchType": "rent",
+      "propertyType": "Villa",
+      "location": {
+        "city": "Nairobi",
+        "area": "kileleshwa",
+        "country": "Kenya"
+      },
+      "minBudget": 2000,
+      "maxBudget": 70000,
+      "currency": "KES",
+      "bedrooms": 1,
+      "requirements": "A GOOD ONE AND LUXURIOUS",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "76543321",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:39:23.163Z"
+    },
+    {
+      "id": "1797767061403",
+      "searchType": "rent",
+      "propertyType": "House",
+      "location": {
+        "city": "Nairobi",
+        "area": "karen",
+        "country": "Kenya"
+      },
+      "minBudget": 5000,
+      "maxBudget": 70000,
+      "currency": "KES",
+      "bedrooms": 1,
+      "requirements": "ok",
+      "contact": {
+        "name": "Musa Mohamed",
+        "phone": "1234567890-",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-20T11:44:21.403Z"
+    },
+    {
+      "id": "1797828456445",
+      "searchType": "sale",
+      "propertyType": "Townhouse",
+      "location": {
+        "city": "Nairobi",
+        "area": "tatu",
+        "country": "Kenya"
+      },
+      "minBudget": 60000,
+      "maxBudget": 70000,
+      "currency": "KES",
+      "bedrooms": 2,
+      "requirements": "A GOOD CONDITION ",
+      "contact": {
+        "name": "Musa kusow",
+        "phone": "123456",
+        "email": "mu82sa14cpt@gmail.com"
+      },
+      "status": "approved",
+      "createdAt": "2026-12-21T04:47:36.445Z"
     }
   ],
-
   "contacts": [
     {
       "id": "1",
@@ -207,6 +817,26 @@
       "message": "I would like to know more about the properties listed on EVbul.",
       "status": "unread",
       "createdAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "name": "Musa Mohamed",
+      "email": "mu82sa14cpt@gmail.com",
+      "phone": "12345678",
+      "subject": "ASKING FAQS",
+      "message": "IS THERE A HOUSE IN KAREN NOW WHICH IS AVAILABLE",
+      "id": "1797766584569",
+      "status": "unread",
+      "createdAt": "2026-12-20T11:36:24.569Z"
+    },
+    {
+      "id": "94dd0dd7-8801-45fa-af1e-20d2ebd7c750",
+      "name": "Musa Mohamed",
+      "email": "mu82sa14cpt@gmail.com",
+      "phone": "1234567890-",
+      "subject": "ASKING FAQS",
+      "message": "ok",
+      "status": "new",
+      "createdAt": "2026-12-20T11:47:29.753Z"
     }
   ]
 }
